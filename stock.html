@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0284c7">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="안약·물품 체크">
+    <!-- Sky-blue capsule pill SVG favicon & Apple touch icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%23e0f2fe'/%3E%3Cg transform='translate(90 90) rotate(-36)'%3E%3Crect x='-58' y='-28' width='116' height='56' rx='28' fill='%23ffffff' stroke='%230284c7' stroke-width='5'/%3E%3Cpath d='M0 -28h30a28 28 0 0 1 0 56H0z' fill='%230284c7'/%3E%3Cpath d='M-58 0a28 28 0 0 1 28-28h28v56h-28A28 28 0 0 1-58 0z' fill='%23ffffff'/%3E%3Cpath d='M16 -24h26a22 22 0 0 1 0 48H16z' fill='%2338bdf8' opacity='0.55'/%3E%3Cpath d='M-40 -14h24' stroke='%23bae6fd' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%23e0f2fe'/%3E%3Cg transform='translate(90 90) rotate(-36)'%3E%3Crect x='-58' y='-28' width='116' height='56' rx='28' fill='%23ffffff' stroke='%230284c7' stroke-width='5'/%3E%3Cpath d='M0 -28h30a28 28 0 0 1 0 56H0z' fill='%230284c7'/%3E%3Cpath d='M-58 0a28 28 0 0 1 28-28h28v56h-28A28 28 0 0 1-58 0z' fill='%23ffffff'/%3E%3Cpath d='M16 -24h26a22 22 0 0 1 0 48H16z' fill='%2338bdf8' opacity='0.55'/%3E%3Cpath d='M-40 -14h24' stroke='%23bae6fd' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
     <title>진료실 안약·물품 체크</title>
     <style>
-        /* Reset & Design Tokens */
+        /* Design tokens & base reset */
         *, *::before, *::after {
             box-sizing: border-box;
         }
@@ -34,7 +41,7 @@
             --radius-md: 12px;
             --radius-lg: 16px;
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 14px 30px -8px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
         }
 
         html, body {
@@ -48,32 +55,32 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        button, input, textarea {
+        button, input {
             font-family: inherit;
         }
 
-        /* Always-visible subtle horizontal scrollbars */
+        /* Always-visible horizontal scrollbars */
         .scroll-x {
             overflow-x: auto;
             scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 #f1f5f9;
+            scrollbar-color: #94a3b8 #e2e8f0;
         }
         .scroll-x::-webkit-scrollbar {
-            height: 6px;
+            height: 7px;
         }
         .scroll-x::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #e2e8f0;
             border-radius: 999px;
         }
         .scroll-x::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #94a3b8;
             border-radius: 999px;
         }
         .scroll-x::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #64748b;
         }
 
-        /* Hide native number input spinners */
+        /* Hide native number spinners */
         input[type="number"]::-webkit-outer-spin-button,
         input[type="number"]::-webkit-inner-spin-button {
             -webkit-appearance: none;
@@ -83,7 +90,7 @@
             -moz-appearance: textfield;
         }
 
-        /* Tight mobile-first layout */
+        /* Compact mobile-first layout (360-430px friendly) */
         .app {
             max-width: 1180px;
             margin: 0 auto;
@@ -95,12 +102,12 @@
             }
         }
 
-        /* Non-overlapping Header */
+        /* Header */
         .header {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 10px 10px;
+            padding: 10px;
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
@@ -126,8 +133,8 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: var(--primary);
-            color: #ffffff;
+            background: var(--primary-soft);
+            border: 1px solid #bae6fd;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -209,7 +216,7 @@
             border-color: #b91c1c;
         }
 
-        /* High-contrast search bar */
+        /* Compact search bar */
         .search-wrap {
             position: relative;
             margin-bottom: 8px;
@@ -225,7 +232,7 @@
         }
         .search-input {
             width: 100%;
-            height: 42px;
+            height: 40px;
             padding: 0 36px 0 36px;
             background: var(--surface);
             border: 2px solid var(--border-strong);
@@ -268,11 +275,8 @@
         .search-clear.visible {
             display: flex;
         }
-        .search-clear:hover {
-            background: #cbd5e1;
-        }
 
-        /* Single-row status filter chips (no threshold banner above table) */
+        /* Single-row status filter chips */
         .filter-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -338,7 +342,7 @@
             color: #ffffff;
         }
 
-        /* Table Card */
+        /* Table card */
         .table-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -365,7 +369,7 @@
         }
         @media (min-width: 640px) {
             th {
-                padding: 10px 10px;
+                padding: 10px;
             }
         }
         .sort-btn {
@@ -389,6 +393,7 @@
             color: #94a3b8;
             line-height: 1;
             font-weight: 600;
+            white-space: nowrap;
         }
         .sort-btn.active .sort-arrow {
             color: #0f172a;
@@ -429,7 +434,7 @@
             }
         }
 
-        /* Badges */
+        /* Status & category badges */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -485,18 +490,16 @@
             margin-top: 1px;
             white-space: nowrap;
         }
-        .cell-sub {
+        .cell-sub, .cell-memo {
             font-size: 12px;
             color: var(--text-sub);
             white-space: nowrap;
         }
         .cell-memo {
-            font-size: 12px;
             color: var(--text-muted);
-            white-space: nowrap;
         }
 
-        /* Stock Inline Controls */
+        /* Inline stock adjustment */
         .stock-ctrl {
             display: inline-flex;
             align-items: center;
@@ -531,7 +534,7 @@
             background: #bae6fd;
         }
         .stock-input {
-            width: 38px;
+            width: 40px;
             height: 26px;
             text-align: center;
             border: 1px solid var(--border-strong);
@@ -547,7 +550,7 @@
             border-color: var(--primary);
         }
 
-        /* Expiry Cell */
+        /* Expiry & D-Day */
         .expiry-wrap {
             display: inline-flex;
             align-items: center;
@@ -579,7 +582,7 @@
             border-radius: 7px;
         }
 
-        /* Empty State */
+        /* Empty state */
         .empty-state {
             display: none;
             padding: 36px 16px;
@@ -753,9 +756,12 @@
         <header class="header">
             <div class="brand">
                 <div class="brand-icon" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 12.75L11.25 15 15 9.75"></path>
-                        <circle cx="12" cy="12" r="9"></circle>
+                    <svg width="22" height="22" viewBox="0 0 180 180">
+                        <g transform="translate(90 90) rotate(-36)">
+                            <rect x="-58" y="-28" width="116" height="56" rx="28" fill="#ffffff" stroke="#0284c7" stroke-width="6"/>
+                            <path d="M0 -28h30a28 28 0 0 1 0 56H0z" fill="#0284c7"/>
+                            <path d="M16 -24h26a22 22 0 0 1 0 48H16z" fill="#38bdf8" opacity="0.55"/>
+                        </g>
                     </svg>
                 </div>
                 <div class="brand-text">
@@ -789,7 +795,7 @@
             <button type="button" id="searchClearBtn" class="search-clear" aria-label="검색어 지우기">&times;</button>
         </div>
 
-        <!-- Single-Row Status Filter Card -->
+        <!-- Single-Row Status Filter Chips -->
         <section class="filter-card" aria-label="상태 필터">
             <div class="filter-row scroll-x">
                 <div class="chip-group" role="tablist">
@@ -809,7 +815,7 @@
             </div>
         </section>
 
-        <!-- Data Table -->
+        <!-- 8-Column Table -->
         <section class="table-card">
             <div class="scroll-x">
                 <table>
@@ -890,7 +896,7 @@
 
                     <div class="form-grid">
                         <div class="form-group">
-                            <label class="form-label" for="fStock">현재 재고 <span class="req">*</span></label>
+                            <label class="form-label" for="fStock">재고 <span class="req">*</span></label>
                             <input type="number" id="fStock" class="form-input" min="0" required value="1">
                         </div>
                         <div class="form-group">
@@ -927,7 +933,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var ITEMS_KEY = 'clinic_stock_items_v1';
-            var IMMINENT_DAYS = 7; // Fixed 7-day imminent threshold (0~7 = 임박, <0 = 만료, >=8 = 정상)
+            var IMMINENT_DAYS = 7; // Fixed 7-day imminent threshold
 
             var items = [];
             var currentFilter = 'all';
@@ -981,36 +987,35 @@
             function formatTodayLabel() {
                 var d = getTodayStart();
                 var days = ['일', '월', '화', '수', '목', '금', '토'];
-                var yyyy = d.getFullYear();
-                var mm = String(d.getMonth() + 1).padStart(2, '0');
-                var dd = String(d.getDate()).padStart(2, '0');
-                return yyyy + '.' + mm + '.' + dd + ' (' + days[d.getDay()] + ') 기준';
+                return d.getFullYear() + '.' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '.' +
+                    String(d.getDate()).padStart(2, '0') + ' (' + days[d.getDay()] + ') 기준';
             }
 
             function getDefaultSamples() {
                 return [
                     {
-                        id: 's1',
+                        id: 'seed-1',
                         name: '히알루론산 인공눈물 0.1%',
                         category: '안약',
                         spec: '30관/박스',
                         stock: 18,
-                        expiryDate: formatDateOffset(180),
+                        expiryDate: formatDateOffset(160),
                         location: '진료실 선반',
                         memo: '일회용 점안'
                     },
                     {
-                        id: 's2',
+                        id: 'seed-2',
                         name: '플루오로메톨론 점안액',
                         category: '안약',
                         spec: '5mL',
                         stock: 4,
-                        expiryDate: formatDateOffset(-5),
+                        expiryDate: formatDateOffset(-4),
                         location: '진료실 냉장고',
                         memo: '만료 폐기 대상'
                     },
                     {
-                        id: 's3',
+                        id: 'seed-3',
                         name: '오플록사신 안연고',
                         category: '연고',
                         spec: '3.5g',
@@ -1020,17 +1025,17 @@
                         memo: '-'
                     },
                     {
-                        id: 's4',
+                        id: 'seed-4',
                         name: '레보플록사신 점안액',
                         category: '항생제',
                         spec: '5mL',
                         stock: 6,
-                        expiryDate: formatDateOffset(4),
+                        expiryDate: formatDateOffset(3),
                         location: '진료실 선반',
                         memo: '우선 소진'
                     },
                     {
-                        id: 's5',
+                        id: 'seed-5',
                         name: '카보머 점안겔',
                         category: '겔',
                         spec: '10g',
@@ -1040,12 +1045,12 @@
                         memo: '개봉일 기록'
                     },
                     {
-                        id: 's6',
+                        id: 'seed-6',
                         name: '포비돈요오드 소독제',
                         category: '소독제',
                         spec: '100mL',
                         stock: 12,
-                        expiryDate: formatDateOffset(365),
+                        expiryDate: formatDateOffset(320),
                         location: '처치실 카트',
                         memo: '상온 보관'
                     }
@@ -1067,7 +1072,7 @@
                         return;
                     }
                     items = parsed;
-                } catch (e) {
+                } catch (err) {
                     items = getDefaultSamples();
                 }
             }
@@ -1075,27 +1080,27 @@
             function saveItems() {
                 try {
                     localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
-                } catch (e) {
-                    // ignore storage quota errors
+                } catch (err) {
+                    // ignore storage write failure
                 }
             }
 
             function analyzeExpiry(dateStr) {
                 var parts = String(dateStr || '').split('-').map(Number);
                 if (parts.length !== 3 || isNaN(parts[0]) || isNaN(parts[1]) || isNaN(parts[2])) {
-                    return { diffDays: 9999, dDayText: '-', status: '정상' };
+                    return { daysRemaining: 9999, dDayText: '-', status: '정상' };
                 }
                 var target = new Date(parts[0], parts[1] - 1, parts[2]);
-                var diffDays = Math.round((target - getTodayStart()) / 86400000);
+                var daysRemaining = Math.round((target - getTodayStart()) / 86400000);
                 var status = '정상';
-                if (diffDays < 0) status = '만료';
-                else if (diffDays <= IMMINENT_DAYS) status = '임박';
+                if (daysRemaining < 0) status = '만료';
+                else if (daysRemaining <= IMMINENT_DAYS) status = '임박';
 
-                var dDayText = diffDays < 0
-                    ? 'D+' + Math.abs(diffDays)
-                    : (diffDays === 0 ? 'D-Day' : 'D-' + diffDays);
+                var dDayText = daysRemaining < 0
+                    ? 'D+' + Math.abs(daysRemaining)
+                    : (daysRemaining === 0 ? 'D-Day' : 'D-' + daysRemaining);
 
-                return { diffDays: diffDays, dDayText: dDayText, status: status };
+                return { daysRemaining: daysRemaining, dDayText: dDayText, status: status };
             }
 
             function escapeHtml(str) {
@@ -1193,13 +1198,13 @@
                     var cmp = 0;
                     if (sortKey === 'status') {
                         cmp = statusRank[a.meta.status] - statusRank[b.meta.status];
-                        if (cmp === 0) cmp = a.meta.diffDays - b.meta.diffDays;
+                        if (cmp === 0) cmp = a.meta.daysRemaining - b.meta.daysRemaining;
                     } else if (sortKey === 'category') {
                         cmp = (a.item.category || '기타').localeCompare(b.item.category || '기타', 'ko');
                     } else if (sortKey === 'name') {
                         cmp = (a.item.name || '').localeCompare(b.item.name || '', 'ko');
                     } else {
-                        cmp = a.meta.diffDays - b.meta.diffDays;
+                        cmp = a.meta.daysRemaining - b.meta.daysRemaining;
                     }
                     if (cmp === 0) return a.idx - b.idx;
                     return cmp * dir;
@@ -1237,7 +1242,7 @@
                         + '<td class="text-center">'
                         + '  <div class="stock-ctrl">'
                         + '    <button type="button" class="stock-btn" data-action="dec" aria-label="재고 감소">&minus;</button>'
-                        + '    <input type="number" min="0" class="stock-input" value="' + Number(item.stock || 0) + '" aria-label="현재 재고">'
+                        + '    <input type="number" min="0" class="stock-input" value="' + Number(item.stock || 0) + '" aria-label="재고">'
                         + '    <button type="button" class="stock-btn inc" data-action="inc" aria-label="재고 증가">+</button>'
                         + '  </div>'
                         + '</td>'
@@ -1372,7 +1377,7 @@
                 renderTable();
             }
 
-            // Events
+            // Event bindings
             document.getElementById('openAddBtn').addEventListener('click', openAddModal);
             document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
             document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
@@ -1558,7 +1563,7 @@
                 }
             });
 
-            // Init
+            // Initial render
             elTodayLabel.textContent = formatTodayLabel();
             loadItems();
             renderTable();
