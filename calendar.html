@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>개인 근무 스케줄 달력</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffffff' stroke='%2393c5fd' stroke-width='3'/%3E%3Crect x='17' y='18' width='30' height='30' rx='6' fill='none' stroke='%237db7f8' stroke-width='3'/%3E%3Cpath d='M17 26h30v-2a6 6 0 0 0-6-6H23a6 6 0 0 0-6 6v2z' fill='%237db7f8'/%3E%3Crect x='22' y='13' width='4' height='7' rx='2' fill='%237db7f8'/%3E%3Crect x='38' y='13' width='4' height='7' rx='2' fill='%237db7f8'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='13.5' font-weight='700' fill='%237db7f8'%3E31%3C/text%3E%3C/svg%3E">
     <meta name="theme-color" content="#0f172a">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -826,9 +827,9 @@
                 mBtn.addEventListener('click', () => {
                     const dir = m >= currentMonth ? 'next' : 'prev';
                     currentMonth = m;
+                    closeShiftListModal();
                     renderCalendar();
                     triggerCalendarSlide(dir);
-                    openShiftListModal(shiftType);
                 });
                 shiftYearMonths.appendChild(mBtn);
             });
